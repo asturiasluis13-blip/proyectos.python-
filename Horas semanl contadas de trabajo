@@ -1,0 +1,42 @@
+# ======================================================
+# Problema 5: conteo de Horas Trabajadas  Semanalmente por cada empleado. 
+# juan david parra rosales
+# grupo= 213022_762 
+# CCAV: PITALITO HUILA
+# ======================================================
+
+# Umbral para clasificar la jornada laboral
+UMBRAL_HORAS = 40
+
+# Matriz con 4 recursos: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+matriz_horas = [
+    ["Carlos Pérez", 8, 9, 8, 8, 8],
+    ["María Gómez", 7, 7, 7, 7, 7],
+    ["Juan López", 9, 9, 8, 8, 7],
+    ["Ana Martínez", 8, 8, 8, 8, 8]
+]
+
+# Función para calcular total y clasificar jornada
+def analizar_jornada(horas_diarias):
+    total = sum(horas_diarias)
+    if total > UMBRAL_HORAS:
+        clasificacion = "Horas extras"
+    else:
+        clasificacion = "Horario estándar"
+    return total, clasificacion
+
+# Generar informe
+print("=" * 65)
+print("INFORME DE HORAS TRABAJADAS — SEMANA LABORAL")
+print("=" * 65)
+print(f"{'Nombre del Recurso':<20} | {'Total Horas':<11} | {'Clasificación':<16}")
+print("-" * 65)
+
+for recurso in matriz_horas:
+    nombre = recurso[0]
+    horas_semana = recurso[1:]
+    total_horas, tipo_jornada = analizar_jornada(horas_semana)
+    print(f"{nombre:<20} | {total_horas:<11} | {tipo_jornada:<16}")
+
+print("=" * 65)
+print("\n Análisis finalizado correctamente.")
